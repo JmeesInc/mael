@@ -1,5 +1,6 @@
 import functools
 import glob
+import io
 import os
 import re
 
@@ -162,6 +163,9 @@ def convert(directory_path, environment: str = None, format: OutputFormat = Outp
         document = Document(os.path.abspath(scenario_file), variables)
         # add Excel sheet
         with open(scenario_file, encoding="utf-8") as f:
+            content = re.sub(r'<!--.*?-->', '', f.read(), flags=re.DOTALL)
+
+        with io.StringIO(content) as f:
             # set name
             document.title = os.path.basename(scenario_file)
             while True:
